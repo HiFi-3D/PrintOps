@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm-dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintOps — 3D Print Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html[data-theme="warm-dark"]{--bg:#1a1512;--surface:#231e19;--surface2:#2a231c;--surface3:#322b23;--border:#352e27;--border2:#4a4038;--accent:#e8864a;--accent-dim:#c96d34;--accent-bg:rgba(232,134,74,.12);--success:#7ec47e;--warning:#e8b84a;--danger:#e05c3a;--info:#6ab4d4;--purple:#c49ae0;--text:#f0e6d3;--text2:#8a7a6a;--text3:#5a4e40;--shadow:0 2px 8px rgba(0,0,0,.5);--shadow-lg:0 8px 32px rgba(0,0,0,.7)}
+html[data-theme="warm-light"]{--bg:#f5f0e8;--surface:#fdfaf5;--surface2:#f0ebe0;--surface3:#e8e0d0;--border:#ddd5c4;--border2:#c8bfae;--accent:#c96d34;--accent-dim:#a85828;--accent-bg:rgba(201,109,52,.1);--success:#3a8a3a;--warning:#b87a10;--danger:#c0392b;--info:#2980a8;--purple:#7952a8;--text:#2a1f14;--text2:#7a6a58;--text3:#b0a090;--shadow:0 2px 8px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.15)}
+html[data-theme="terminal-dark"]{--bg:#0d1017;--surface:#151820;--surface2:#1c2030;--surface3:#222638;--border:#252a3a;--border2:#333850;--accent:#5b8af8;--accent-dim:#3d6bdb;--accent-bg:rgba(91,138,248,.12);--success:#22c55e;--warning:#f59e0b;--danger:#ef4444;--info:#38bdf8;--purple:#a78bfa;--text:#e2e8f5;--text2:#8892aa;--text3:#4a5268;--shadow:0 2px 8px rgba(0,0,0,.4);--shadow-lg:0 8px 32px rgba(0,0,0,.6)}
+html[data-theme="slate-light"]{--bg:#f0f2f5;--surface:#ffffff;--surface2:#f0f1f4;--surface3:#e8eaef;--border:#e2e4eb;--border2:#cdd0da;--accent:#3d6bdb;--accent-dim:#2d56c0;--accent-bg:rgba(61,107,219,.1);--success:#16a34a;--warning:#d97706;--danger:#dc2626;--info:#0284c7;--purple:#7c3aed;--text:#1a1f2e;--text2:#5a6278;--text3:#9aa0b4;--shadow:0 2px 8px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.15)}
+html[data-theme="ocean"]{--bg:#091520;--surface:#0e1f2e;--surface2:#152840;--surface3:#1a3040;--border:#1a3040;--border2:#234858;--accent:#22d3ee;--accent-dim:#0ea5c9;--accent-bg:rgba(34,211,238,.1);--success:#34d399;--warning:#fbbf24;--danger:#f87171;--info:#60a5fa;--purple:#c084fc;--text:#dceef8;--text2:#4a7a94;--text3:#2a5a70;--shadow:0 2px 8px rgba(0,0,0,.5);--shadow-lg:0 8px 32px rgba(0,0,0,.7)}
+html[data-theme="terminal-dark"] .b-ok{background:rgba(34,197,94,.15);color:#4ade80}
+html[data-theme="terminal-dark"] .b-low{background:rgba(245,158,11,.15);color:#fbbf24}
+html[data-theme="terminal-dark"] .b-crit{background:rgba(239,68,68,.15);color:#f87171}
+html[data-theme="terminal-dark"] .b-info{background:rgba(56,189,248,.15);color:#7dd3fc}
+html[data-theme="terminal-dark"] .b-high{background:rgba(239,68,68,.15);color:#f87171}
+html[data-theme="terminal-dark"] .b-med{background:rgba(245,158,11,.15);color:#fbbf24}
+html[data-theme="terminal-dark"] .b-low2{background:rgba(34,197,94,.15);color:#4ade80}
+html[data-theme="terminal-dark"] .b-done{background:rgba(100,116,139,.15);color:#94a3b8}
+html[data-theme="terminal-dark"] .b-printing{background:rgba(91,138,248,.15);color:#93c5fd}
+html[data-theme="slate-light"] .b-ok{background:rgba(22,163,74,.12);color:#15803d}
+html[data-theme="slate-light"] .b-low{background:rgba(217,119,6,.12);color:#b45309}
+html[data-theme="slate-light"] .b-crit{background:rgba(220,38,38,.12);color:#b91c1c}
+html[data-theme="slate-light"] .b-info{background:rgba(2,132,199,.12);color:#0369a1}
+html[data-theme="slate-light"] .b-high{background:rgba(220,38,38,.12);color:#b91c1c}
+html[data-theme="slate-light"] .b-med{background:rgba(217,119,6,.12);color:#b45309}
+html[data-theme="slate-light"] .b-low2{background:rgba(22,163,74,.12);color:#15803d}
+html[data-theme="slate-light"] .b-done{background:rgba(100,116,139,.12);color:#64748b}
+html[data-theme="slate-light"] .b-printing{background:rgba(61,107,219,.12);color:#2d56c0}
+html[data-theme="ocean"] .b-ok{background:rgba(52,211,153,.15);color:#34d399}
+html[data-theme="ocean"] .b-low{background:rgba(251,191,36,.15);color:#fbbf24}
+html[data-theme="ocean"] .b-crit{background:rgba(248,113,113,.15);color:#f87171}
+html[data-theme="ocean"] .b-info{background:rgba(96,165,250,.15);color:#60a5fa}
+html[data-theme="ocean"] .b-high{background:rgba(248,113,113,.15);color:#f87171}
+html[data-theme="ocean"] .b-med{background:rgba(251,191,36,.15);color:#fbbf24}
+html[data-theme="ocean"] .b-low2{background:rgba(52,211,153,.15);color:#34d399}
+html[data-theme="ocean"] .b-done{background:rgba(74,122,148,.2);color:#4a7a94}
+html[data-theme="ocean"] .b-printing{background:rgba(34,211,238,.15);color:#22d3ee}
+html[data-theme="warm-light"] tr:hover td,html[data-theme="slate-light"] tr:hover td{background:rgba(0,0,0,.018)}
+html[data-theme="warm-light"] .cdot,html[data-theme="slate-light"] .cdot{border-color:rgba(0,0,0,.12)}
+:root{--font:'Inter',system-ui,sans-serif;--mono:'DM Mono','Courier New',monospace;--r:8px;--rl:12px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* APP SHELL */
+.app-shell{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:200px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0;overflow:hidden;transition:width .2s}
+.sidebar-logo{padding:16px 16px 12px;font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:-.02em;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden}
+.sidebar-logo span{color:var(--accent)}
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px;overflow-x:hidden}
+.sidebar-nav::-webkit-scrollbar{width:0}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:var(--r);border:none;background:transparent;color:var(--text2);cursor:pointer;font-size:13px;font-weight:500;text-align:left;transition:all .15s;white-space:nowrap;overflow:hidden;font-family:var(--font)}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--accent-bg);color:var(--accent)}
+.nav-icon{font-size:15px;flex-shrink:0;width:20px;text-align:center;line-height:1}
+.nav-sep{height:1px;background:var(--border);margin:6px 10px}
+.sidebar-footer{padding:8px;border-top:1px solid var(--border)}
+
+/* MAIN AREA */
+.main-area{flex:1;min-width:0;overflow-x:hidden}
+
+/* ALERT BAR */
+.alert-bar{padding:9px 24px;display:flex;align-items:center;gap:10px;font-size:12.5px;background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.25)}
+.alert-bar.critical{background:rgba(239,68,68,.1);border-bottom-color:rgba(239,68,68,.25)}
+.alert-bar.hidden{display:none}
+.alert-dismiss{margin-left:auto;background:none;border:none;color:var(--text2);cursor:pointer;font-size:18px;line-height:1;padding:0 4px}
+
+/* MAIN */
+main{padding:20px 24px;max-width:1440px;margin:0 auto}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* METRICS */
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:14px}
+.metric-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin-bottom:5px}
+.metric-value{font-family:var(--mono);font-size:24px;font-weight:500}
+.metric-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.metric-card.warn .metric-value{color:var(--warning)}
+.metric-card.crit .metric-value{color:var(--danger)}
+
+/* PANEL HEADER */
+.panel-hdr{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.panel-title{font-size:15px;font-weight:600}
+.spacer{flex:1}
+.search-input{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:7px 12px;color:var(--text);font-size:13px;width:180px;outline:none;font-family:var(--font)}
+.search-input:focus{border-color:var(--accent)}
+.filter-sel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:7px 10px;color:var(--text);font-size:13px;outline:none;cursor:pointer}
+.filter-sel option{background:var(--surface)}
+
+/* VIEW TOGGLE */
+.view-toggle{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;flex-shrink:0}
+.vt-btn{padding:5px 11px;border:none;background:transparent;color:var(--text2);font-size:12px;cursor:pointer;transition:all .15s;font-family:var(--font);font-weight:500}
+.vt-btn:hover{background:var(--surface2);color:var(--text)}
+.vt-btn.active{background:var(--accent);color:#fff}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;white-space:nowrap;font-family:var(--font)}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-dim)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover{border-color:var(--border2)}
+.btn-danger{background:rgba(239,68,68,.15);color:var(--danger)}.btn-danger:hover{background:rgba(239,68,68,.25)}
+.btn-ghost{background:transparent;color:var(--text2);padding:5px 9px}.btn-ghost:hover{color:var(--text);background:var(--surface2)}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-xs{padding:3px 8px;font-size:11px}
+
+/* TABLE */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);font-weight:500;padding:9px 13px;border-bottom:1px solid var(--border);background:var(--surface2);white-space:nowrap}
+td{padding:8px 13px;border-bottom:1px solid var(--border);vertical-align:middle;font-size:13px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.015)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.b-ok{background:rgba(126,196,126,.18);color:#7ec47e}
+.b-low{background:rgba(232,184,74,.18);color:#e8b84a}
+.b-crit{background:rgba(224,92,58,.18);color:#e05c3a}
+.b-info{background:rgba(106,180,212,.18);color:#6ab4d4}
+.b-purple{background:rgba(196,154,224,.18);color:#c49ae0}
+.b-high{background:rgba(224,92,58,.18);color:#e05c3a}
+.b-med{background:rgba(232,184,74,.18);color:#e8b84a}
+.b-low2{background:rgba(126,196,126,.18);color:#7ec47e}
+.b-done{background:rgba(138,122,106,.2);color:#8a7a6a}
+.b-printing{background:rgba(232,134,74,.18);color:#e8864a}
+
+/* COLOR BAR */
+.cdot{width:38px;height:20px;border-radius:5px;display:inline-block;border:1px solid rgba(255,255,255,.12);flex-shrink:0;vertical-align:middle}
+
+/* FILAMENT CARD GRID */
+.fcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.fcard{border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:default;transition:transform .12s,border-color .12s;background:var(--surface);position:relative}
+.fcard:hover{transform:translateY(-2px);border-color:var(--border2)}
+.fcard.s-ok{border-top:3px solid var(--success)}
+.fcard.s-low{border-top:3px solid var(--warning)}
+.fcard.s-crit{border-top:3px solid var(--danger)}
+.fcard-swatch{height:66px;position:relative;display:flex;align-items:flex-end;padding:5px 8px}
+.fcard-swatch.transparent-bg{background-image:linear-gradient(45deg,rgba(128,128,128,.2) 25%,transparent 25%),linear-gradient(-45deg,rgba(128,128,128,.2) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,rgba(128,128,128,.2) 75%),linear-gradient(-45deg,transparent 75%,rgba(128,128,128,.2) 75%);background-size:10px 10px;background-position:0 0,0 5px,5px -5px,-5px 0}
+.fc-mat-badge{font-size:10px;font-weight:600;letter-spacing:.04em;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.36);color:rgba(255,255,255,.92)}
+.fcard-body{padding:8px 10px 10px}
+.fc-name{font-size:12px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:2px}
+.fc-brand{font-size:11px;color:var(--text2)}
+.fc-footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.fc-grams{font-size:12px;font-weight:500;font-family:var(--mono)}
+.fc-grams.warn{color:var(--warning)}
+.fc-grams.crit{color:var(--danger)}
+.fc-price{font-size:11px;color:var(--text2)}
+.fcard-actions{position:absolute;top:6px;right:6px;display:none;gap:4px}
+.fcard:hover .fcard-actions{display:flex}
+.fc-act-btn{background:rgba(0,0,0,.45);border:none;border-radius:4px;color:rgba(255,255,255,.85);font-size:10px;padding:3px 6px;cursor:pointer;line-height:1.2}
+.fc-act-btn:hover{background:rgba(0,0,0,.7)}
+.fc-act-del{color:#f87171}
+
+/* PARTS CARD GRID */
+.pcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.pcard{border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--surface);transition:transform .12s,border-color .12s;position:relative}
+.pcard:hover{transform:translateY(-1px);border-color:var(--border2)}
+.pcard.s-crit{border-left:3px solid var(--danger)}
+.pcard.s-low{border-left:3px solid var(--warning)}
+.pc-stock{font-size:28px;font-weight:500;font-family:var(--mono);line-height:1}
+.pc-stock.warn{color:var(--warning)}
+.pc-stock.crit{color:var(--danger)}
+.pc-min{font-size:11px;color:var(--text3);margin-top:1px;font-family:var(--mono)}
+.pc-name{font-size:12px;font-weight:500;color:var(--text);margin-top:8px;line-height:1.3}
+.pc-spec{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.3}
+.pc-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.pc-cost{font-size:12px;font-family:var(--mono);color:var(--text2)}
+.pcard-actions{position:absolute;top:8px;right:8px;display:none;gap:4px}
+.pcard:hover .pcard-actions{display:flex}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .15s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:var(--rl);width:100%;max-width:540px;max-height:88vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg,0 8px 32px rgba(0,0,0,.7))}
+.modal-hdr{display:flex;align-items:center;padding:18px 22px 15px;border-bottom:1px solid var(--border)}
+.modal-title{font-size:15px;font-weight:600;flex:1}
+.modal-close{background:none;border:none;color:var(--text2);cursor:pointer;font-size:22px;line-height:1;padding:0 4px}.modal-close:hover{color:var(--text)}
+.modal-body{padding:20px 22px;overflow-y:auto;flex:1}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--border)}
+
+/* FORMS */
+.frow{margin-bottom:13px}
+.frow label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:4px}
+.frow input,.frow select,.frow textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:8px 11px;color:var(--text);font-size:13px;outline:none;font-family:var(--font)}
+.frow input:focus,.frow select:focus,.frow textarea:focus{border-color:var(--accent)}
+.frow select option{background:var(--surface)}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.fcols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:22px;right:22px;z-index:1000;display:flex;flex-direction:column;gap:7px}
+.toast{background:var(--surface2,#2a231c);border:1px solid var(--border2,#4a4038);border-radius:var(--r);padding:10px 15px;font-size:13px;display:flex;align-items:center;gap:9px;min-width:200px;animation:tin .2s ease}
+.toast.ts{border-left:3px solid var(--success,#7ec47e)}
+.toast.te{border-left:3px solid var(--danger,#e05c3a)}
+.toast.tw{border-left:3px solid var(--warning,#e8b84a)}
+@keyframes tin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:16px}
+.card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin-bottom:12px}
+
+/* SUB TABS */
+.sub-tabs{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+.stab{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;background:var(--surface2);color:var(--text2);border:1px solid var(--border);transition:all .15s;white-space:nowrap}
+.stab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* SPARKLINE */
+.spark{display:flex;align-items:flex-end;gap:3px;height:44px}
+.spark-bar{background:var(--accent);border-radius:2px 2px 0 0;min-width:8px;flex:1;opacity:.7}
+
+/* MAT BAR */
+.mat-row{margin-bottom:10px}
+.mat-row-hdr{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.mat-track{background:var(--surface2);border-radius:2px;height:6px;overflow:hidden}
+.mat-fill{height:6px;border-radius:2px}
+
+/* LAYOUT */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.mono{font-family:var(--mono)}
+.t2{color:var(--text2)}.t3{color:var(--text3)}
+.danger-text{color:var(--danger)}.warn-text{color:var(--warning)}.success-text{color:var(--success)}
+.empty{text-align:center;padding:36px;color:var(--text2);font-size:13px}
+
+/* CALC RESULT */
+.calc-result{background:var(--surface2);border-radius:var(--r);padding:14px;margin-top:12px}
+.cr-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;border-bottom:1px solid var(--border)}
+.cr-row:last-child{border-bottom:none;font-weight:600;font-size:14px;color:var(--accent);font-family:var(--mono);margin-top:4px;padding-top:9px}
+.cr-label{color:var(--text2)}
+
+/* ENERGY */
+.e-printer-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.e-printer-row:last-child{border-bottom:none}
+
+/* PO STATUS */
+.po-status-open{color:var(--warning)}.po-status-shipped{color:var(--info)}.po-status-received{color:var(--success)}.po-status-pending{color:var(--text2)}
+
+/* THEME SWATCH */
+.theme-swatch{width:100%;padding:10px 12px;border-radius:var(--r);border:2px solid transparent;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:border-color .15s;background:var(--surface2)}
+.theme-swatch:hover{border-color:var(--border2)}
+.theme-swatch.selected{border-color:var(--accent)}
+.swatch-dots{display:flex;gap:4px}
+.swatch-dot{width:13px;height:13px;border-radius:3px}
+
+@media(max-width:900px){
+  .sidebar{width:52px}
+  .sidebar-logo{padding:14px 0;text-align:center;font-size:12px}
+  .nav-label{display:none}
+  .nav-item{justify-content:center;padding:10px}
+  .two-col{grid-template-columns:1fr}
+  .fcols,.fcols3{grid-template-columns:1fr}
+  main{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Print<span>Ops</span></div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="switchTab('filament',this)"><span class="nav-icon">🧵</span><span class="nav-label">Filament</span></button>
+      <button class="nav-item" onclick="switchTab('parts',this)"><span class="nav-icon">🔩</span><span class="nav-label">Parts</span></button>
+      <button class="nav-item" onclick="switchTab('jobs',this)"><span class="nav-icon">📋</span><span class="nav-label">Jobs</span></button>
+      <button class="nav-item" onclick="switchTab('usage',this)"><span class="nav-icon">📊</span><span class="nav-label">Usage</span></button>
+      <div class="nav-sep"></div>
+      <button class="nav-item" onclick="switchTab('financials',this)"><span class="nav-icon">💰</span><span class="nav-label">Financials</span></button>
+      <button class="nav-item" onclick="switchTab('energy',this)"><span class="nav-icon">⚡</span><span class="nav-label">Energy</span></button>
+      <button class="nav-item" onclick="switchTab('suppliers',this)"><span class="nav-icon">📦</span><span class="nav-label">Suppliers</span></button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="openSettings()"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <div id="alert-bar" class="alert-bar hidden">
+      <span>⚠</span><span id="alert-text"></span>
+      <button class="alert-dismiss" onclick="dismissAlert()">×</button>
+    </div>
+
+    <main>
+      <!-- TAB: FILAMENT -->
+      <div id="tab-filament" class="tab-panel active">
+        <div class="metric-grid" id="fil-metrics"></div>
+        <div class="panel-hdr">
+          <span class="panel-title">Filament inventory</span>
+          <input class="search-input" id="fil-search" placeholder="Search…" oninput="renderFilament()">
+          <select class="filter-sel" id="fil-mat" onchange="renderFilament()">
+            <option value="all">All materials</option>
+            <option>PLA</option><option>PETG</option><option>ASA</option><option>TPU</option>
+            <option>ABS</option><option>Nylon</option><option>PA-CF</option><option>PET-CF</option>
+            <option>PLA-CF</option><option>HIPS</option><option>PVA</option><option>BVOH</option><option>ABS-CF</option><option>Nylon-CF</option><option>PETG-CF</option>
+          </select>
+          <select class="filter-sel" id="fil-status" onchange="renderFilament()">
+            <option value="all">All statuses</option>
+            <option value="ok">OK</option><option value="low">Low</option><option value="critical">Critical</option>
+          </select>
+          <div class="spacer"></div>
+          <div class="view-toggle">
+            <button class="vt-btn active" id="fil-vt-grid" onclick="setFilView('grid')">⊞ Grid</button>
+            <button class="vt-btn" id="fil-vt-table" onclick="setFilView('table')">≡ Table</button>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="editFilament(null)">+ Add</button>
+        </div>
+        <div id="fil-grid-wrap"></div>
+        <div id="fil-table-wrap" class="table-wrap" style="display:none">
+          <table><thead><tr><th>Color</th><th>Name</th><th>Material</th><th>Brand</th><th>Dia</th><th>Finish</th><th>Spools</th><th>Grams</th><th>$/kg</th><th>Temp °C</th><th>Status</th><th></th></tr></thead><tbody id="fil-tbody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- TAB: PARTS -->
+      <div id="tab-parts" class="tab-panel">
+        <div class="sub-tabs" id="parts-cats"></div>
+        <div class="panel-hdr">
+          <span class="panel-title" id="parts-cat-title">Parts</span>
+          <div class="spacer"></div>
+          <div class="view-toggle">
+            <button class="vt-btn" id="parts-vt-grid" onclick="setPartsView('grid')">⊞ Grid</button>
+            <button class="vt-btn active" id="parts-vt-table" onclick="setPartsView('table')">≡ Table</button>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="editPart(null)">+ Add part</button>
+        </div>
+        <div id="parts-grid-wrap" style="display:none"></div>
+        <div id="parts-table-wrap" class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Category</th><th>Spec</th><th>Stock</th><th>Min</th><th>Cost</th><th>Status</th><th></th></tr></thead><tbody id="parts-tbody"></tbody></table>
+        </div>
+        <div class="mt20">
+          <div class="panel-hdr">
+            <span class="panel-title">Printer registry</span>
+            <div class="spacer"></div>
+            <button class="btn btn-primary btn-sm" onclick="editPrinter(null)">+ Add printer</button>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Model</th><th>Type</th><th>Watts</th><th>Qty</th><th>Avg hrs/day</th><th></th></tr></thead><tbody id="printers-tbody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: JOBS -->
+      <div id="tab-jobs" class="tab-panel">
+        <div class="metric-grid" id="jobs-metrics"></div>
+        <div class="panel-hdr">
+          <span class="panel-title">Job queue</span>
+          <select class="filter-sel" id="job-filter" onchange="renderJobs()"><option value="all">All statuses</option><option value="queued">Queued</option><option value="printing">Printing</option><option value="done">Done</option><option value="cancelled">Cancelled</option></select>
+          <select class="filter-sel" id="job-priority" onchange="renderJobs()"><option value="all">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+          <div class="spacer"></div>
+          <button class="btn btn-primary btn-sm" onclick="editJob(null)">+ Add job</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Job</th><th>Client</th><th>Material</th><th>Printer</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody id="jobs-tbody"></tbody></table></div>
+      </div>
+
+      <!-- TAB: USAGE -->
+      <div id="tab-usage" class="tab-panel">
+        <div class="two-col" style="margin-bottom:18px">
+          <div class="card"><div class="card-title">Monthly volume (grams)</div><div class="spark" id="usage-spark"></div><div id="usage-spark-labels" style="display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--text3)"></div></div>
+          <div class="card"><div class="card-title">Material breakdown</div><div id="usage-mat-bars"></div></div>
+        </div>
+        <div class="panel-hdr"><span class="panel-title">Print log</span><div class="spacer"></div><button class="btn btn-primary btn-sm" onclick="editUsage(null)">+ Log print</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Job</th><th>Material</th><th>Printer</th><th>Grams</th><th>Hours</th><th>Cost</th><th>Notes</th><th></th></tr></thead><tbody id="usage-tbody"></tbody></table></div>
+      </div>
+
+      <!-- TAB: FINANCIALS -->
+      <div id="tab-financials" class="tab-panel">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Pricing calculator</div>
+            <div class="frow"><label>Material</label><select id="pc-mat-sel" onchange="pcMatChange()"><option value="">— select filament —</option></select></div>
+            <div class="fcols">
+              <div class="frow"><label>Grams used</label><input type="number" id="pc-g" placeholder="50" oninput="calcPrice()"></div>
+              <div class="frow"><label>$/kg (material)</label><input type="number" id="pc-ckg" placeholder="22" oninput="calcPrice()"></div>
+            </div>
+            <div class="fcols">
+              <div class="frow"><label>Print hours</label><input type="number" id="pc-hrs" placeholder="3.5" oninput="calcPrice()"></div>
+              <div class="frow"><label>Machine rate $/hr</label><input type="number" id="pc-rate" placeholder="2.50" oninput="calcPrice()"></div>
+            </div>
+            <div class="frow"><label>Markup %</label><input type="range" id="pc-markup" min="0" max="300" value="40" oninput="document.getElementById('pc-markup-val').textContent=this.value+'%';calcPrice()"><span id="pc-markup-val" style="font-size:12px;color:var(--text2)">40%</span></div>
+            <div class="calc-result" id="pc-result"></div>
+          </div>
+          <div>
+            <div class="card"><div class="card-title">Revenue by material</div><div id="fin-mat-revenue"></div></div>
+            <div class="card mt12"><div class="card-title">Cost summary</div><div id="fin-summary"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: ENERGY -->
+      <div id="tab-energy" class="tab-panel">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Energy inputs</div>
+            <div class="fcols">
+              <div class="frow"><label>Electricity rate ($/kWh)</label><input type="number" id="e-rate" value="0.13" step="0.01" oninput="calcEnergy()"></div>
+              <div class="frow"><label>Utilization %</label><input type="number" id="e-util" value="65" min="1" max="100" oninput="calcEnergy()"></div>
+            </div>
+            <div class="fcols">
+              <div class="frow"><label>Enclosure heater (W/printer)</label><input type="number" id="e-heater" value="0" oninput="calcEnergy()"></div>
+              <div class="frow"><label>Other devices (W total)</label><input type="number" id="e-other" value="50" oninput="calcEnergy()"></div>
+            </div>
+            <div class="frow"><label>Days in month</label><input type="number" id="e-days" value="30" min="1" max="31" oninput="calcEnergy()"></div>
+            <p style="font-size:12px;color:var(--text3);margin-top:6px">Printer fleet is pulled live from the registry on the Parts tab.</p>
+          </div>
+          <div class="card"><div class="card-title">Monthly estimate</div><div id="e-results"></div></div>
+        </div>
+        <div class="card mt16"><div class="card-title">Per-printer breakdown</div><div id="e-breakdown"></div></div>
+      </div>
+
+      <!-- TAB: SUPPLIERS -->
+      <div id="tab-suppliers" class="tab-panel">
+        <div class="panel-hdr"><span class="panel-title">Supplier directory</span><div class="spacer"></div><button class="btn btn-primary btn-sm" onclick="editSupplier(null)">+ Add supplier</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Supplier</th><th>Website</th><th>Lead time</th><th>Rating</th><th>YTD spend</th><th></th></tr></thead><tbody id="suppliers-tbody"></tbody></table></div>
+        <div class="mt20">
+          <div class="panel-hdr"><span class="panel-title">Open purchase orders</span><div class="spacer"></div><button class="btn btn-primary btn-sm" onclick="editPO(null)">+ New PO</button></div>
+          <div class="table-wrap"><table><thead><tr><th>PO #</th><th>Supplier</th><th>Description</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody id="po-tbody"></tbody></table></div>
+        </div>
+      </div>
+    </main>
+  </div><!-- end main-area -->
+</div><!-- end app-shell -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-hdr"><span class="modal-title" id="modal-title">—</span><button class="modal-close" onclick="closeModal()">×</button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+<div class="toast-wrap" id="toast-wrap"></div>
+<script>
+const STORE_KEY='printops_v2';
+function loadData(){try{const r=localStorage.getItem(STORE_KEY);if(r)return JSON.parse(r);}catch(e){}return JSON.parse(JSON.stringify(DEFAULTS));}
+function saveData(){localStorage.setItem(STORE_KEY,JSON.stringify(D));}
+function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+let D={};
+
+const DEFAULTS={
+  filaments:[
+    {id:'f01',hex:'#E8302C',name:'PLA Red',mat:'PLA',brand:'Polymaker',dia:'1.75mm',finish:'Matte',spools:3,grams:2840,ckg:18,temp:'190-220',status:'ok'},
+    {id:'f02',hex:'rgba(200,230,255,0.5)',name:'PLA Clear',mat:'PLA',brand:'Polymaker',dia:'1.75mm',finish:'Transparent',spools:2,grams:1800,ckg:20,temp:'190-220',status:'ok'},
+    {id:'f03',hex:'#F5F5F5',name:'PLA White',mat:'PLA',brand:'PolyTerra',dia:'1.75mm',finish:'Matte',spools:4,grams:3800,ckg:16,temp:'190-220',status:'ok'},
+    {id:'f04',hex:'#1A1A1A',name:'PLA Black',mat:'PLA',brand:'PolyTerra',dia:'1.75mm',finish:'Matte',spools:3,grams:2900,ckg:16,temp:'190-220',status:'ok'},
+    {id:'f05',hex:'#2563EB',name:'PLA Blue',mat:'PLA',brand:'Hatchbox',dia:'1.75mm',finish:'Standard',spools:2,grams:1900,ckg:17,temp:'190-220',status:'ok'},
+    {id:'f06',hex:'#16A34A',name:'PLA Green',mat:'PLA',brand:'Hatchbox',dia:'1.75mm',finish:'Standard',spools:1,grams:680,ckg:17,temp:'190-220',status:'low'},
+    {id:'f07',hex:'#FACC15',name:'PLA Yellow',mat:'PLA',brand:'Sunlu',dia:'1.75mm',finish:'Standard',spools:2,grams:1920,ckg:15,temp:'195-225',status:'ok'},
+    {id:'f08',hex:'#B8860B',name:'PLA Silk Gold',mat:'PLA',brand:'Polymaker',dia:'1.75mm',finish:'Silk',spools:1,grams:420,ckg:22,temp:'200-230',status:'low'},
+    {id:'f09',hex:'#6B7280',name:'PLA Matte Grey',mat:'PLA',brand:'Bambu Lab',dia:'1.75mm',finish:'Matte',spools:4,grams:3800,ckg:19,temp:'190-220',status:'ok'},
+    {id:'f10',hex:'#92400E',name:'PLA Wood Fill',mat:'PLA',brand:'Hatchbox',dia:'1.75mm',finish:'Textured',spools:2,grams:1600,ckg:24,temp:'185-215',status:'ok'},
+    {id:'f11',hex:'#4ADE80',name:'PLA Glow Dark',mat:'PLA',brand:'Sunlu',dia:'1.75mm',finish:'Glow',spools:1,grams:210,ckg:26,temp:'195-225',status:'critical'},
+    {id:'f12',hex:'linear-gradient(135deg,#f0f,#0ff,#ff0)',name:'PLA Rainbow',mat:'PLA',brand:'Polymaker',dia:'1.75mm',finish:'Rainbow',spools:2,grams:1800,ckg:25,temp:'190-220',status:'ok'},
+    {id:'f13',hex:'rgba(220,50,50,0.6)',name:'PLA Trans Red',mat:'PLA',brand:'Polymaker',dia:'1.75mm',finish:'Transparent',spools:2,grams:1800,ckg:21,temp:'190-220',status:'ok'},
+    {id:'f14',hex:'rgba(37,99,235,0.55)',name:'PLA Trans Blue',mat:'PLA',brand:'Polymaker',dia:'1.75mm',finish:'Transparent',spools:2,grams:1800,ckg:21,temp:'190-220',status:'ok'},
+    {id:'f15',hex:'rgba(22,163,74,0.55)',name:'PLA Trans Green',mat:'PLA',brand:'Polymaker',dia:'1.75mm',finish:'Transparent',spools:1,grams:850,ckg:21,temp:'190-220',status:'ok'},
+    {id:'f16',hex:'#C0C0C0',name:'PLA Metallic Silver',mat:'PLA',brand:'eSUN',dia:'1.75mm',finish:'Metallic',spools:2,grams:1900,ckg:23,temp:'200-230',status:'ok'},
+    {id:'f17',hex:'#111827',name:'PETG Black',mat:'PETG',brand:'Polymaker',dia:'1.75mm',finish:'Standard',spools:3,grams:2800,ckg:20,temp:'230-250',status:'ok'},
+    {id:'f18',hex:'rgba(210,240,255,0.5)',name:'PETG Clear',mat:'PETG',brand:'Bambu Lab',dia:'1.75mm',finish:'Transparent',spools:2,grams:1900,ckg:22,temp:'230-250',status:'ok'},
+    {id:'f19',hex:'rgba(217,119,6,0.6)',name:'PETG Amber',mat:'PETG',brand:'eSUN',dia:'1.75mm',finish:'Transparent',spools:1,grams:540,ckg:21,temp:'230-250',status:'low'},
+    {id:'f20',hex:'#1D4ED8',name:'PETG Blue',mat:'PETG',brand:'Hatchbox',dia:'1.75mm',finish:'Standard',spools:2,grams:1900,ckg:19,temp:'230-250',status:'ok'},
+    {id:'f21',hex:'#F9FAFB',name:'PETG White',mat:'PETG',brand:'PolyTerra',dia:'1.75mm',finish:'Standard',spools:2,grams:1900,ckg:19,temp:'230-250',status:'ok'},
+    {id:'f22',hex:'#374151',name:'ASA Grey',mat:'ASA',brand:'Bambu Lab',dia:'1.75mm',finish:'Standard',spools:3,grams:2900,ckg:24,temp:'240-260',status:'ok'},
+    {id:'f23',hex:'#0F172A',name:'ASA Black',mat:'ASA',brand:'eSUN',dia:'1.75mm',finish:'Standard',spools:1,grams:580,ckg:23,temp:'240-260',status:'low'},
+    {id:'f24',hex:'#F8FAFC',name:'ASA White',mat:'ASA',brand:'Polymaker',dia:'1.75mm',finish:'Standard',spools:2,grams:1900,ckg:24,temp:'240-260',status:'ok'},
+    {id:'f25',hex:'#111',name:'TPU Black 95A',mat:'TPU',brand:'Bambu Lab',dia:'1.75mm',finish:'Standard',spools:2,grams:1800,ckg:28,temp:'220-240',status:'ok'},
+    {id:'f26',hex:'rgba(240,248,255,0.55)',name:'TPU Clear 85A',mat:'TPU',brand:'Polymaker',dia:'1.75mm',finish:'Transparent',spools:1,grams:920,ckg:30,temp:'215-235',status:'ok'},
+    {id:'f27',hex:'#DC2626',name:'TPU Red 95A',mat:'TPU',brand:'Sunlu',dia:'1.75mm',finish:'Standard',spools:1,grams:190,ckg:26,temp:'220-240',status:'critical'},
+    {id:'f28',hex:'#0A0A0A',name:'ABS Black',mat:'ABS',brand:'Hatchbox',dia:'1.75mm',finish:'Standard',spools:2,grams:1900,ckg:15,temp:'220-250',status:'ok'},
+    {id:'f29',hex:'#FAFAFA',name:'ABS White',mat:'ABS',brand:'Hatchbox',dia:'1.75mm',finish:'Standard',spools:2,grams:1900,ckg:15,temp:'220-250',status:'ok'},
+    {id:'f30',hex:'#F5F0E8',name:'Nylon PA12 Natural',mat:'Nylon',brand:'Bambu Lab',dia:'1.75mm',finish:'Standard',spools:2,grams:1800,ckg:35,temp:'240-260',status:'ok'},
+    {id:'f31',hex:'rgba(245,240,232,0.5)',name:'Nylon Clear',mat:'Nylon',brand:'Polymaker',dia:'1.75mm',finish:'Transparent',spools:1,grams:400,ckg:38,temp:'240-260',status:'low'},
+    {id:'f32',hex:'#0A0A0A',name:'PA-CF Black',mat:'PA-CF',brand:'Bambu Lab',dia:'1.75mm',finish:'Matte',spools:2,grams:1800,ckg:45,temp:'260-280',status:'ok'},
+    {id:'f33',hex:'#131313',name:'PET-CF Black',mat:'PET-CF',brand:'Bambu Lab',dia:'1.75mm',finish:'Matte',spools:2,grams:1800,ckg:42,temp:'250-270',status:'ok'},
+    {id:'f34',hex:'#1A1A1A',name:'PLA-CF Black',mat:'PLA-CF',brand:'Polymaker',dia:'1.75mm',finish:'Matte',spools:2,grams:1800,ckg:35,temp:'200-220',status:'ok'},
+    {id:'f35',hex:'#080808',name:'ABS-CF Black',mat:'ABS-CF',brand:'eSUN',dia:'1.75mm',finish:'Matte',spools:1,grams:190,ckg:38,temp:'230-255',status:'critical'},
+    {id:'f36',hex:'#F5F0D8',name:'HIPS Natural',mat:'HIPS',brand:'eSUN',dia:'1.75mm',finish:'Standard',spools:2,grams:1900,ckg:18,temp:'220-240',status:'ok'},
+    {id:'f37',hex:'#FFF8F0',name:'PVA Natural',mat:'PVA',brand:'Polymaker',dia:'1.75mm',finish:'Standard',spools:2,grams:1000,ckg:55,temp:'185-200',status:'ok'},
+    {id:'f38',hex:'#FFFEF0',name:'BVOH Natural',mat:'BVOH',brand:'Polymaker',dia:'1.75mm',finish:'Standard',spools:1,grams:480,ckg:70,temp:'190-210',status:'low'},
+    {id:'f39',hex:'#0D0D0D',name:'Nylon-CF Black',mat:'Nylon-CF',brand:'Bambu Lab',dia:'1.75mm',finish:'Matte',spools:2,grams:1800,ckg:48,temp:'260-280',status:'ok'},
+    {id:'f40',hex:'#121212',name:'PETG-CF Black',mat:'PETG-CF',brand:'Bambu Lab',dia:'1.75mm',finish:'Matte',spools:2,grams:1800,ckg:40,temp:'250-270',status:'ok'},
+  ],
+  parts:{
+    'Hotends & nozzles':[
+      {id:'p01',name:'Bambu hardened nozzle 0.4mm',cat:'Nozzle',spec:'0.4mm / Hardened steel / X1·P1·A1',stock:4,min:2,cost:12.99},
+      {id:'p02',name:'Bambu complete hotend X1/P1',cat:'Hotend',spec:'Complete assembly, all metals',stock:2,min:1,cost:39.99},
+      {id:'p03',name:'Bambu hardened nozzle 0.2mm',cat:'Nozzle',spec:'0.2mm / Hardened steel',stock:2,min:1,cost:12.99},
+      {id:'p04',name:'Bambu hardened nozzle 0.6mm',cat:'Nozzle',spec:'0.6mm / Hardened steel',stock:2,min:1,cost:12.99},
+      {id:'p05',name:'Bambu brass nozzle 0.4mm (3-pack)',cat:'Nozzle',spec:'0.4mm / Brass / Standard',stock:6,min:3,cost:9.99},
+      {id:'p06',name:'E3D Revo Micro hotend',cat:'Hotend',spec:'24V, 1.75mm, 0.4mm nozzle',stock:1,min:1,cost:49.99},
+      {id:'p07',name:'Thermistor NTC 100K',cat:'Sensor',spec:'100K B3950 / 2-pin JST',stock:5,min:2,cost:2.49},
+      {id:'p08',name:'Heater cartridge 24V 60W',cat:'Heater',spec:'24V / 60W / 6×20mm',stock:3,min:2,cost:4.99},
+    ],
+    'PTFE & tubing':[
+      {id:'p09',name:'Bambu PTFE tube (extruder)',cat:'PTFE',spec:'ID 1.9mm / extruder path',stock:3,min:2,cost:8.99},
+      {id:'p10',name:'Bambu PTFE tube (AMS)',cat:'PTFE',spec:'ID 2mm / AMS feed',stock:4,min:2,cost:6.99},
+      {id:'p11',name:'Capricorn XS PTFE 1m',cat:'PTFE',spec:'ID 1.9mm / premium',stock:2,min:1,cost:11.99},
+      {id:'p12',name:'PC4-M6 pneumatic fitting',cat:'Fitting',spec:'Push-in / M6 / 4mm OD',stock:8,min:4,cost:1.29},
+      {id:'p13',name:'PC4-M10 pneumatic fitting',cat:'Fitting',spec:'Push-in / M10 / 4mm OD',stock:6,min:4,cost:1.49},
+    ],
+    'AMS & filament system':[
+      {id:'p14',name:'AMS cutter blade',cat:'AMS',spec:'Replacement cutting blade',stock:6,min:3,cost:4.99},
+      {id:'p15',name:'AMS filament hub',cat:'AMS',spec:'4-port hub for AMS Lite',stock:2,min:1,cost:24.99},
+      {id:'p16',name:'Bambu filament runout sensor',cat:'Sensor',spec:'Optical / 1.75mm',stock:2,min:1,cost:9.99},
+      {id:'p17',name:'AMS Lite spool holder',cat:'AMS',spec:'Individual spool bracket',stock:4,min:2,cost:12.99},
+      {id:'p18',name:'AMS buffer unit',cat:'AMS',spec:'Full buffer assembly',stock:1,min:1,cost:34.99},
+      {id:'p19',name:'AMS hub spare motor',cat:'AMS',spec:'Stepper motor for hub drive',stock:1,min:1,cost:18.99},
+      {id:'p20',name:'AMS PTFE feed tube 80cm',cat:'PTFE',spec:'ID 2mm / pre-cut AMS length',stock:5,min:3,cost:5.99},
+    ],
+    'Build plates':[
+      {id:'p21',name:'Bambu textured PEI (X1/P1)',cat:'Build plate',spec:'257×257mm / textured PEI',stock:3,min:2,cost:24.99},
+      {id:'p22',name:'Bambu smooth PEI (X1/P1)',cat:'Build plate',spec:'257×257mm / smooth PEI',stock:2,min:2,cost:24.99},
+      {id:'p23',name:'Bambu high-temp plate (X1/P1)',cat:'Build plate',spec:'257×257mm / high-temp',stock:2,min:1,cost:34.99},
+      {id:'p24',name:'Bambu cool plate (X1/P1)',cat:'Build plate',spec:'257×257mm / smooth PLA',stock:1,min:1,cost:19.99},
+      {id:'p25',name:'Bambu engineering plate (X1/P1)',cat:'Build plate',spec:'257×257mm / PC/PA surface',stock:1,min:1,cost:34.99},
+      {id:'p26',name:'Bambu textured PEI (A1)',cat:'Build plate',spec:'180×180mm / textured PEI',stock:2,min:1,cost:19.99},
+      {id:'p27',name:'Wham Bam PEX plate',cat:'Build plate',spec:'235×235mm / flexible PEX',stock:2,min:1,cost:32.99},
+      {id:'p28',name:'BuildTak FlexPlate system',cat:'Build plate',spec:'235×235mm / spring steel',stock:1,min:1,cost:44.99},
+      {id:'p29',name:'Garolite G10 plate',cat:'Build plate',spec:'235×235mm / for Nylon',stock:1,min:1,cost:18.99},
+    ],
+    'Screws & hardware':[
+      {id:'p30',name:'M3×8 SHCS (100-pack)',cat:'Fastener',spec:'M3 / 8mm / socket head',stock:8,min:3,cost:7.99},
+      {id:'p31',name:'M3×12 SHCS (100-pack)',cat:'Fastener',spec:'M3 / 12mm / socket head',stock:6,min:3,cost:8.49},
+      {id:'p32',name:'M3×16 SHCS (100-pack)',cat:'Fastener',spec:'M3 / 16mm / socket head',stock:5,min:2,cost:8.99},
+      {id:'p33',name:'M3 hex nut (100-pack)',cat:'Fastener',spec:'M3 / DIN 934 hex',stock:7,min:3,cost:4.99},
+      {id:'p34',name:'M3 heat-set insert (100-pack)',cat:'Insert',spec:'M3 / OD 4.5mm / L 5mm',stock:4,min:2,cost:9.99},
+      {id:'p35',name:'M5 T-nut (50-pack)',cat:'Fastener',spec:'M5 / for 2020 extrusion',stock:3,min:2,cost:6.99},
+    ],
+    'Grease & lubricants':[
+      {id:'p36',name:'Bambu lube kit',cat:'Lubricant',spec:'Official kit: grease + oil',stock:3,min:1,cost:14.99},
+      {id:'p37',name:'Super Lube 21030 (3oz)',cat:'Lubricant',spec:'Synthetic / PTFE-based',stock:2,min:1,cost:9.99},
+      {id:'p38',name:'Mobil 1 Synthetic grease (14oz)',cat:'Lubricant',spec:'For linear rails',stock:1,min:1,cost:12.99},
+      {id:'p39',name:'Krytox 205g0 (10g)',cat:'Lubricant',spec:'For smooth beds / linear',stock:2,min:1,cost:18.99},
+      {id:'p40',name:'Magnalube-G PTFE grease',cat:'Lubricant',spec:'For lead screws',stock:1,min:1,cost:16.99},
+    ],
+    'Extruders & drive':[
+      {id:'p41',name:'Bambu extruder assembly (P1)',cat:'Extruder',spec:'P1S / P1P complete',stock:1,min:1,cost:64.99},
+      {id:'p42',name:'Bambu extruder assembly (X1)',cat:'Extruder',spec:'X1C / X1E complete',stock:1,min:1,cost:74.99},
+      {id:'p43',name:'BMG dual drive extruder',cat:'Extruder',spec:'Bondtech BMG / 1.75mm',stock:2,min:1,cost:32.99},
+      {id:'p44',name:'Orbiter v2.0 extruder',cat:'Extruder',spec:'Lightweight direct drive',stock:1,min:1,cost:39.99},
+      {id:'p45',name:'Bondtech LGX Lite',cat:'Extruder',spec:'Large gears / 1.75mm',stock:1,min:1,cost:49.99},
+      {id:'p46',name:'MK8 extruder drive gear (5-pack)',cat:'Gear',spec:'26 tooth / 5mm bore',stock:4,min:2,cost:8.99},
+    ],
+    'Belts & motion':[
+      {id:'p47',name:'GT2 6mm belt (1m)',cat:'Belt',spec:'2mm pitch / 6mm wide',stock:4,min:2,cost:5.99},
+      {id:'p48',name:'GT2 20T pulley (5mm bore)',cat:'Pulley',spec:'20T / 5mm bore / 6mm belt',stock:6,min:3,cost:3.99},
+      {id:'p49',name:'MGN9H linear rail 300mm',cat:'Rail',spec:'MGN9H / 300mm / with carriage',stock:2,min:1,cost:14.99},
+      {id:'p50',name:'MGN9H carriage block',cat:'Carriage',spec:'MGN9H / preload C0',stock:3,min:2,cost:8.99},
+      {id:'p51',name:'MGN12H carriage block',cat:'Carriage',spec:'MGN12H / preload C0',stock:2,min:1,cost:10.99},
+      {id:'p52',name:'625ZZ bearing (10-pack)',cat:'Bearing',spec:'5×16×5mm / ABEC-5',stock:3,min:2,cost:7.99},
+      {id:'p53',name:'F695ZZ flanged bearing (10-pack)',cat:'Bearing',spec:'5×13×4mm / flanged',stock:2,min:2,cost:8.99},
+    ],
+  },
+  printers:[
+    {id:'pr1',model:'Bambu Lab X1 Carbon',type:'FDM',watts:350,qty:2,hrs:16},
+    {id:'pr2',model:'Bambu Lab P1S',type:'FDM',watts:270,qty:3,hrs:14},
+    {id:'pr3',model:'Bambu Lab A1 Mini',type:'FDM',watts:180,qty:1,hrs:10},
+    {id:'pr4',model:'Creality Ender 5 Plus',type:'FDM',watts:360,qty:2,hrs:12},
+  ],
+  jobs:[
+    {id:'j01',name:'Phone case batch x12',client:'Sarah K.',mat:'PLA Black',printer:'Bambu Lab X1 Carbon',due:'2025-05-08',priority:'high',status:'printing'},
+    {id:'j02',name:'Architectural model',client:'Studio Arch',mat:'PLA White',printer:'Bambu Lab P1S',due:'2025-05-12',priority:'medium',status:'queued'},
+    {id:'j03',name:'Custom bracket set x5',client:'Mech Co.',mat:'PETG Black',printer:'Bambu Lab P1S',due:'2025-05-07',priority:'high',status:'printing'},
+    {id:'j04',name:'Cosplay armor piece',client:'Jake R.',mat:'ABS Black',printer:'Bambu Lab X1 Carbon',due:'2025-05-20',priority:'low',status:'queued'},
+    {id:'j05',name:'Replacement gear assembly',client:'Internal',mat:'PA-CF Black',printer:'Bambu Lab X1 Carbon',due:'2025-05-06',priority:'high',status:'done'},
+    {id:'j06',name:'Cable organizers x20',client:'Home Depot bid',mat:'PLA Matte Grey',printer:'Bambu Lab A1 Mini',due:'2025-05-15',priority:'low',status:'queued'},
+    {id:'j07',name:'Custom jigs x5',client:'Maker Faire',mat:'PETG White',printer:'Creality Ender 5 Plus',due:'2025-05-10',priority:'medium',status:'queued'},
+    {id:'j08',name:'Trophy base x3',client:'Local school',mat:'PLA Silk Gold',printer:'Bambu Lab P1S',due:'2025-05-14',priority:'medium',status:'queued'},
+    {id:'j09',name:'Enclosure panels set',client:'Internal',mat:'ASA Grey',printer:'Bambu Lab X1 Carbon',due:'2025-05-09',priority:'high',status:'printing'},
+    {id:'j10',name:'Drone frame parts x2',client:'RC Hobbies',mat:'PET-CF Black',printer:'Bambu Lab X1 Carbon',due:'2025-05-11',priority:'high',status:'queued'},
+  ],
+  usage:[
+    {id:'u01',date:'2025-04-28',job:'Phone cases',mat:'PLA',printer:'X1 Carbon',grams:186,hours:4.2,cost:3.35,notes:''},
+    {id:'u02',date:'2025-04-26',job:'Bracket set',mat:'PETG',printer:'P1S',grams:245,hours:5.8,cost:4.90,notes:'Client order'},
+    {id:'u03',date:'2025-04-24',job:'Cable mgmt batch',mat:'PLA',printer:'A1 Mini',grams:98,hours:2.1,cost:1.56,notes:''},
+    {id:'u04',date:'2025-04-22',job:'Drone frame',mat:'PET-CF',printer:'X1 Carbon',grams:312,hours:7.4,cost:13.10,notes:'CF abrasive'},
+    {id:'u05',date:'2025-04-20',job:'Cosplay helm',mat:'ABS',printer:'X1 Carbon',grams:428,hours:10.2,cost:6.42,notes:''},
+    {id:'u06',date:'2025-04-18',job:'Test print PA-CF',mat:'PA-CF',printer:'X1 Carbon',grams:55,hours:1.3,cost:2.48,notes:'Material test'},
+    {id:'u07',date:'2025-04-15',job:'Trophy bases',mat:'PLA',printer:'P1S',grams:220,hours:5.1,cost:3.96,notes:''},
+    {id:'u08',date:'2025-04-12',job:'TPU gaskets',mat:'TPU',printer:'P1S',grams:88,hours:2.8,cost:2.46,notes:'Flex parts'},
+    {id:'u09',date:'2025-04-10',job:'Jig set',mat:'PETG',printer:'Ender 5 Plus',grams:195,hours:4.6,cost:3.71,notes:''},
+    {id:'u10',date:'2025-04-08',job:'PLA bracket',mat:'PLA',printer:'X1 Carbon',grams:140,hours:3.2,cost:2.52,notes:''},
+    {id:'u11',date:'2025-04-05',job:'ASA enclosure',mat:'ASA',printer:'X1 Carbon',grams:510,hours:12.4,cost:12.24,notes:'UV-stable'},
+    {id:'u12',date:'2025-04-02',job:'Nozzle adapter',mat:'PLA-CF',printer:'X1 Carbon',grams:38,hours:0.9,cost:1.33,notes:''},
+    {id:'u13',date:'2025-03-29',job:'Phone stand x6',mat:'PLA',printer:'A1 Mini',grams:162,hours:3.7,cost:2.59,notes:''},
+    {id:'u14',date:'2025-03-26',job:'PETG caps',mat:'PETG',printer:'P1S',grams:74,hours:1.8,cost:1.48,notes:''},
+    {id:'u15',date:'2025-03-24',job:'Engineering bracket',mat:'PA-CF',printer:'X1 Carbon',grams:198,hours:4.7,cost:8.91,notes:'High-load'},
+  ],
+  suppliers:[
+    {id:'s01',name:'Bambu Lab Store',url:'bambulab.com',lead:'3-5 days',rating:4.8,ytd:2340,notes:'Primary hardware'},
+    {id:'s02',name:'Polymaker',url:'polymaker.com',lead:'2-4 days',rating:4.7,ytd:890,notes:'PolyTerra/PolyMax'},
+    {id:'s03',name:'Hatchbox',url:'amazon.com',lead:'1-2 days',rating:4.6,ytd:430,notes:'Budget PLA/PETG/ABS'},
+    {id:'s04',name:'eSUN',url:'amazon.com',lead:'1-2 days',rating:4.4,ytd:280,notes:'Specialty & CF'},
+    {id:'s05',name:'Fabreeko',url:'fabreeko.com',lead:'4-7 days',rating:4.9,ytd:650,notes:'Motion parts & rails'},
+  ],
+  purchaseOrders:[
+    {id:'po01',num:'PO-001',supplier:'Bambu Lab Store',desc:'Hardened nozzles 0.4mm x4 + AMS blades x6',amount:98.50,status:'ordered',date:'2025-05-03'},
+    {id:'po02',num:'PO-002',supplier:'Polymaker',desc:'PLA filament spools x8 (mixed colors)',amount:144.00,status:'shipped',date:'2025-05-01'},
+    {id:'po03',num:'PO-003',supplier:'Fabreeko',desc:'MGN9H rails 300mm x2 + F695ZZ bearings x2',amount:87.30,status:'pending',date:'2025-05-04'},
+  ],
+};
+
+D=loadData();
+
+// ── VIEW STATE ──
+let filView='grid';
+let partsView='table';
+
+// ── TOAST ──
+function toast(msg,type='ts'){const tw=document.getElementById('toast-wrap');const el=document.createElement('div');el.className='toast '+type;el.textContent=msg;tw.appendChild(el);setTimeout(()=>el.remove(),3000);}
+
+// ── MODAL ──
+function openModal(title,bodyHTML,buttons){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').innerHTML=bodyHTML;
+  const footer=document.getElementById('modal-footer');
+  footer.innerHTML='';
+  buttons.forEach(b=>{const btn=document.createElement('button');btn.className='btn '+(b.cls||'btn-primary');btn.textContent=b.label;btn.onclick=b.action;footer.appendChild(btn);});
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+
+// ── ALERTS ──
+function checkAlerts(){
+  const bar=document.getElementById('alert-bar');
+  const txt=document.getElementById('alert-text');
+  const critF=D.filaments.filter(f=>f.status==='critical');
+  const critP=[];
+  Object.values(D.parts).forEach(arr=>arr.forEach(p=>{if(p.stock<p.min)critP.push(p.name.substring(0,25));}));
+  const all=[...critF.map(f=>f.name),...critP];
+  if(!all.length){bar.classList.add('hidden');return;}
+  bar.classList.remove('hidden');
+  bar.className='alert-bar'+(critF.length?' critical':'');
+  txt.textContent='Low/critical stock: '+all.slice(0,4).join(', ')+(all.length>4?' and '+(all.length-4)+' more':'');
+}
+function dismissAlert(){document.getElementById('alert-bar').classList.add('hidden');}
+
+// ── TAB SWITCHING ──
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(btn)btn.classList.add('active');
+  const r={filament:renderFilament,parts:renderParts,usage:renderUsage,jobs:renderJobs,financials:renderFinancials,energy:renderEnergy,suppliers:renderSuppliers};
+  if(r[name])r[name]();
+}
+
+// ── VIEW TOGGLES ──
+function setFilView(mode){
+  filView=mode;
+  document.getElementById('fil-vt-grid').classList.toggle('active',mode==='grid');
+  document.getElementById('fil-vt-table').classList.toggle('active',mode==='table');
+  document.getElementById('fil-grid-wrap').style.display=mode==='grid'?'':'none';
+  document.getElementById('fil-table-wrap').style.display=mode==='table'?'':'none';
+  renderFilament();
+}
+function setPartsView(mode){
+  partsView=mode;
+  document.getElementById('parts-vt-grid').classList.toggle('active',mode==='grid');
+  document.getElementById('parts-vt-table').classList.toggle('active',mode==='table');
+  document.getElementById('parts-grid-wrap').style.display=mode==='grid'?'':'none';
+  document.getElementById('parts-table-wrap').style.display=mode==='table'?'':'none';
+  renderParts();
+}
+
+// ── FILAMENT ──
+function filStatusClass(s){return s==='critical'?'s-crit':s==='low'?'s-low':'s-ok';}
+function filBadge(s){return s==='critical'?'<span class="badge b-crit">Critical</span>':s==='low'?'<span class="badge b-low">Low</span>':'<span class="badge b-ok">OK</span>';}
+function isTransparent(hex){return hex.startsWith('rgba')||hex.includes('0.');}
+
+function renderFilament(){
+  const search=(document.getElementById('fil-search')?.value||'').toLowerCase();
+  const mat=document.getElementById('fil-mat')?.value||'all';
+  const status=document.getElementById('fil-status')?.value||'all';
+  let rows=D.filaments.filter(f=>{
+    if(mat!=='all'&&f.mat!==mat)return false;
+    if(status!=='all'&&f.status!==status)return false;
+    if(search&&!f.name.toLowerCase().includes(search)&&!f.brand.toLowerCase().includes(search))return false;
+    return true;
+  });
+  if(filView==='grid')renderFilamentCards(rows);
+  else renderFilamentTable(rows);
+  // metrics
+  const total=D.filaments.reduce((a,f)=>a+f.spools,0);
+  const totalG=D.filaments.reduce((a,f)=>a+f.grams,0);
+  const lowC=D.filaments.filter(f=>f.status==='low').length;
+  const critC=D.filaments.filter(f=>f.status==='critical').length;
+  const mats=[...new Set(D.filaments.map(f=>f.mat))].length;
+  document.getElementById('fil-metrics').innerHTML=`
+    <div class="metric-card"><div class="metric-label">Total spools</div><div class="metric-value">${total}</div><div class="metric-sub">${D.filaments.length} SKUs</div></div>
+    <div class="metric-card"><div class="metric-label">Total stock</div><div class="metric-value mono">${(totalG/1000).toFixed(1)}<span style="font-size:14px">kg</span></div><div class="metric-sub">${totalG.toLocaleString()}g</div></div>
+    <div class="metric-card"><div class="metric-label">Materials</div><div class="metric-value">${mats}</div><div class="metric-sub">distinct types</div></div>
+    <div class="metric-card ${lowC?'warn':''}"><div class="metric-label">Low stock</div><div class="metric-value">${lowC}</div><div class="metric-sub">below threshold</div></div>
+    <div class="metric-card ${critC?'crit':''}"><div class="metric-label">Critical</div><div class="metric-value">${critC}</div><div class="metric-sub">reorder now</div></div>`;
+}
+
+function renderFilamentCards(rows){
+  const wrap=document.getElementById('fil-grid-wrap');
+  if(!rows.length){wrap.innerHTML='<p class="empty">No filaments match filter</p>';return;}
+  wrap.innerHTML='<div class="fcard-grid">'+rows.map(f=>{
+    const sc=filStatusClass(f.status);
+    const transparent=isTransparent(f.hex);
+    const gramsClass=f.status==='critical'?'crit':f.status==='low'?'warn':'';
+    const swatchBg=transparent?`background:${f.hex}`:`background:${f.hex}`;
+    const swatchClass=transparent?'fcard-swatch transparent-bg':'fcard-swatch';
+    return `<div class="fcard ${sc}">
+      <div class="${swatchClass}" style="${swatchBg}">
+        <span class="fc-mat-badge">${f.mat}</span>
+        <div class="fcard-actions">
+          <button class="fc-act-btn" onclick="editFilament('${f.id}')">Edit</button>
+          <button class="fc-act-btn fc-act-del" onclick="delFilament('${f.id}')">×</button>
+        </div>
+      </div>
+      <div class="fcard-body">
+        <div class="fc-name">${f.name}</div>
+        <div class="fc-brand">${f.brand}</div>
+        <div class="fc-footer">
+          <span class="fc-grams ${gramsClass}">${f.grams>=1000?(f.grams/1000).toFixed(1)+'kg':f.grams+'g'}</span>
+          <span class="fc-price">$${f.ckg}/kg</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+function renderFilamentTable(rows){
+  const tbody=document.getElementById('fil-tbody');
+  if(!rows.length){tbody.innerHTML='<tr><td colspan="12" class="empty">No filaments match filter</td></tr>';return;}
+  tbody.innerHTML=rows.map(f=>`<tr>
+    <td><span class="cdot" style="background:${f.hex}"></span></td>
+    <td class="mono" style="font-size:12px">${f.name}</td>
+    <td><span class="badge b-info">${f.mat}</span></td>
+    <td class="t2">${f.brand}</td>
+    <td class="t2 mono">${f.dia}</td>
+    <td class="t2">${f.finish}</td>
+    <td class="mono">${f.spools}</td>
+    <td class="mono t2">${f.grams.toLocaleString()}g</td>
+    <td class="mono t2">$${f.ckg}/kg</td>
+    <td class="t3 mono">${f.temp}</td>
+    <td>${filBadge(f.status)}</td>
+    <td><button class="btn btn-ghost btn-xs" onclick="editFilament('${f.id}')">Edit</button> <button class="btn btn-ghost btn-xs danger-text" onclick="delFilament('${f.id}')">×</button></td>
+  </tr>`).join('');
+}
+
+function editFilament(id){
+  const f=id?D.filaments.find(x=>x.id===id):{};
+  openModal(id?'Edit filament':'Add filament',`
+    <div class="fcols">
+      <div class="frow"><label>Name</label><input id="ef-name" value="${f.name||''}" placeholder="PLA Red"></div>
+      <div class="frow"><label>Hex / CSS color</label><input id="ef-hex" value="${f.hex||'#888888'}" placeholder="#E8302C"></div>
+    </div>
+    <div class="fcols3">
+      <div class="frow"><label>Material</label><select id="ef-mat">${['PLA','PETG','ASA','TPU','ABS','Nylon','PA-CF','PET-CF','PLA-CF','ABS-CF','HIPS','PVA','BVOH','Nylon-CF','PETG-CF'].map(m=>`<option ${(f.mat||'PLA')===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="frow"><label>Brand</label><input id="ef-brand" value="${f.brand||''}" placeholder="Polymaker"></div>
+      <div class="frow"><label>Diameter</label><select id="ef-dia"><option ${(f.dia||'1.75mm')==='1.75mm'?'selected':''}>1.75mm</option><option ${f.dia==='2.85mm'?'selected':''}>2.85mm</option></select></div>
+    </div>
+    <div class="fcols3">
+      <div class="frow"><label>Finish</label><input id="ef-finish" value="${f.finish||'Standard'}" placeholder="Matte"></div>
+      <div class="frow"><label>Spools</label><input type="number" id="ef-spools" value="${f.spools||1}" min="0"></div>
+      <div class="frow"><label>Total grams</label><input type="number" id="ef-grams" value="${f.grams||1000}" min="0"></div>
+    </div>
+    <div class="fcols3">
+      <div class="frow"><label>$/kg</label><input type="number" id="ef-ckg" value="${f.ckg||20}" step="0.5"></div>
+      <div class="frow"><label>Temp range</label><input id="ef-temp" value="${f.temp||'190-220'}" placeholder="190-220"></div>
+      <div class="frow"><label>Status</label><select id="ef-status"><option ${(f.status||'ok')==='ok'?'selected':''} value="ok">OK</option><option ${f.status==='low'?'selected':''} value="low">Low</option><option ${f.status==='critical'?'selected':''} value="critical">Critical</option></select></div>
+    </div>`,
+  [{label:'Cancel',cls:'btn-secondary',action:closeModal},{label:id?'Save':'Add',action:()=>saveFilament(id)}]);
+}
+function saveFilament(id){
+  const obj={id:id||genId(),hex:document.getElementById('ef-hex').value,name:document.getElementById('ef-name').value,mat:document.getElementById('ef-mat').value,brand:document.getElementById('ef-brand').value,dia:document.getElementById('ef-dia').value,finish:document.getElementById('ef-finish').value,spools:+document.getElementById('ef-spools').value,grams:+document.getElementById('ef-grams').value,ckg:+document.getElementById('ef-ckg').value,temp:document.getElementById('ef-temp').value,status:document.getElementById('ef-status').value};
+  if(!obj.name){toast('Name is required','te');return;}
+  if(id){const i=D.filaments.findIndex(x=>x.id===id);D.filaments[i]=obj;}else D.filaments.push(obj);
+  saveData();closeModal();renderFilament();checkAlerts();toast(id?'Filament updated':'Filament added');
+}
+function delFilament(id){
+  if(!confirm('Delete this filament?'))return;
+  D.filaments=D.filaments.filter(x=>x.id!==id);
+  saveData();renderFilament();checkAlerts();toast('Filament removed','tw');
+}
+
+// ── PARTS ──
+let currentCat=Object.keys(DEFAULTS.parts)[0];
+
+function renderParts(){
+  const cats=Object.keys(D.parts);
+  document.getElementById('parts-cats').innerHTML=cats.map(c=>`<button class="stab ${c===currentCat?'active':''}" onclick="setPartsCat('${c}')">${c}</button>`).join('');
+  document.getElementById('parts-cat-title').textContent=currentCat;
+  const parts=D.parts[currentCat]||[];
+  if(partsView==='grid')renderPartsCards(parts);
+  else renderPartsTable(parts);
+  renderPrinters();
+}
+function setPartsCat(cat){currentCat=cat;renderParts();}
+
+function renderPartsCards(parts){
+  const wrap=document.getElementById('parts-grid-wrap');
+  if(!parts.length){wrap.innerHTML='<p class="empty">No parts in this category</p>';return;}
+  wrap.innerHTML='<div class="pcard-grid">'+parts.map(p=>{
+    const isCrit=p.stock<p.min;
+    const isLow=p.stock===p.min;
+    const sc=isCrit?'s-crit':isLow?'s-low':'';
+    const stockClass=isCrit?'crit':isLow?'warn':'';
+    const badge=isCrit?'<span class="badge b-crit">Reorder</span>':isLow?'<span class="badge b-low">Low</span>':'<span class="badge b-ok">OK</span>';
+    return `<div class="pcard ${sc}">
+      <div class="pcard-actions">
+        <button class="fc-act-btn" onclick="editPart('${p.id}')" style="background:var(--surface2);color:var(--text2)">Edit</button>
+        <button class="fc-act-btn fc-act-del" onclick="delPart('${p.id}')" style="background:var(--surface2)">×</button>
+      </div>
+      <div class="pc-stock ${stockClass}">${p.stock}</div>
+      <div class="pc-min">min ${p.min}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-spec">${p.spec||''}</div>
+      <div class="pc-footer"><span class="pc-cost">$${p.cost.toFixed(2)}</span>${badge}</div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+function renderPartsTable(parts){
+  const tbody=document.getElementById('parts-tbody');
+  tbody.innerHTML=parts.map(p=>{
+    const st=p.stock<p.min?'b-crit':p.stock===p.min?'b-low':'b-ok';
+    const stL=p.stock<p.min?'Critical':p.stock===p.min?'Low':'OK';
+    return `<tr>
+      <td>${p.name}</td><td class="t2">${p.cat||''}</td>
+      <td class="t3" style="font-size:12px;max-width:200px">${p.spec||''}</td>
+      <td class="mono">${p.stock}</td><td class="mono t3">${p.min}</td>
+      <td class="mono t2">$${p.cost.toFixed(2)}</td>
+      <td><span class="badge ${st}">${stL}</span></td>
+      <td><button class="btn btn-ghost btn-xs" onclick="editPart('${p.id}')">Edit</button> <button class="btn btn-ghost btn-xs danger-text" onclick="delPart('${p.id}')">×</button></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="8" class="empty">No parts in this category</td></tr>';
+}
+
+function editPart(id){
+  let found=null,foundCat=currentCat;
+  if(id){Object.entries(D.parts).forEach(([cat,arr])=>{const p=arr.find(x=>x.id===id);if(p){found=p;foundCat=cat;}});}
+  const p=found||{};
+  const catOpts=Object.keys(D.parts).map(c=>`<option ${foundCat===c?'selected':''}>${c}</option>`).join('');
+  openModal(id?'Edit part':'Add part',`
+    <div class="frow"><label>Name</label><input id="ep-name" value="${p.name||''}" placeholder="Bambu nozzle 0.4mm"></div>
+    <div class="fcols">
+      <div class="frow"><label>Section</label><select id="ep-catkey">${catOpts}</select></div>
+      <div class="frow"><label>Sub-category</label><input id="ep-cat" value="${p.cat||''}" placeholder="Nozzle"></div>
+    </div>
+    <div class="frow"><label>Spec / notes</label><input id="ep-spec" value="${p.spec||''}" placeholder="0.4mm / Hardened steel"></div>
+    <div class="fcols3">
+      <div class="frow"><label>Stock qty</label><input type="number" id="ep-stock" value="${p.stock||0}" min="0"></div>
+      <div class="frow"><label>Min qty</label><input type="number" id="ep-min" value="${p.min||1}" min="0"></div>
+      <div class="frow"><label>Unit cost $</label><input type="number" id="ep-cost" value="${p.cost||0}" step="0.01"></div>
+    </div>`,
+  [{label:'Cancel',cls:'btn-secondary',action:closeModal},{label:id?'Save':'Add',action:()=>savePart(id,foundCat)}]);
+}
+function savePart(id,oldCat){
+  const newCat=document.getElementById('ep-catkey').value;
+  const obj={id:id||genId(),name:document.getElementById('ep-name').value,cat:document.getElementById('ep-cat').value,spec:document.getElementById('ep-spec').value,stock:+document.getElementById('ep-stock').value,min:+document.getElementById('ep-min').value,cost:+document.getElementById('ep-cost').value};
+  if(!obj.name){toast('Name required','te');return;}
+  if(id){
+    if(oldCat!==newCat){D.parts[oldCat]=D.parts[oldCat].filter(x=>x.id!==id);if(!D.parts[newCat])D.parts[newCat]=[];D.parts[newCat].push(obj);}
+    else{const i=D.parts[oldCat].findIndex(x=>x.id===id);D.parts[oldCat][i]=obj;}
+  }else{if(!D.parts[newCat])D.parts[newCat]=[];D.parts[newCat].push(obj);}
+  currentCat=newCat;saveData();closeModal();renderParts();checkAlerts();toast(id?'Part updated':'Part added');
+}
+function delPart(id){
+  if(!confirm('Delete this part?'))return;
+  Object.keys(D.parts).forEach(cat=>{D.parts[cat]=D.parts[cat].filter(x=>x.id!==id);});
+  saveData();renderParts();checkAlerts();toast('Part removed','tw');
+}
+function renderPrinters(){
+  document.getElementById('printers-tbody').innerHTML=D.printers.map(p=>`<tr>
+    <td>${p.model}</td><td class="t2">${p.type}</td><td class="mono">${p.watts}W</td>
+    <td class="mono">${p.qty}</td><td class="mono t2">${p.hrs}h</td>
+    <td><button class="btn btn-ghost btn-xs" onclick="editPrinter('${p.id}')">Edit</button> <button class="btn btn-ghost btn-xs danger-text" onclick="delPrinter('${p.id}')">×</button></td>
+  </tr>`).join('')||'<tr><td colspan="6" class="empty">No printers added</td></tr>';
+}
+function editPrinter(id){
+  const p=id?D.printers.find(x=>x.id===id):{};
+  openModal(id?'Edit printer':'Add printer',`
+    <div class="frow"><label>Model name</label><input id="epr-model" value="${p.model||''}" placeholder="Bambu Lab X1 Carbon"></div>
+    <div class="fcols3">
+      <div class="frow"><label>Type</label><select id="epr-type"><option ${(p.type||'FDM')==='FDM'?'selected':''}>FDM</option><option ${p.type==='Resin'?'selected':''}>Resin</option><option ${p.type==='Other'?'selected':''}>Other</option></select></div>
+      <div class="frow"><label>Watts</label><input type="number" id="epr-watts" value="${p.watts||200}" min="1"></div>
+      <div class="frow"><label>Qty</label><input type="number" id="epr-qty" value="${p.qty||1}" min="1"></div>
+    </div>
+    <div class="frow"><label>Avg print hours/day</label><input type="number" id="epr-hrs" value="${p.hrs||8}" min="0" max="24" step="0.5"></div>`,
+  [{label:'Cancel',cls:'btn-secondary',action:closeModal},{label:id?'Save':'Add',action:()=>savePrinter(id)}]);
+}
+function savePrinter(id){
+  const obj={id:id||genId(),model:document.getElementById('epr-model').value,type:document.getElementById('epr-type').value,watts:+document.getElementById('epr-watts').value,qty:+document.getElementById('epr-qty').value,hrs:+document.getElementById('epr-hrs').value};
+  if(!obj.model){toast('Model required','te');return;}
+  if(id){const i=D.printers.findIndex(x=>x.id===id);D.printers[i]=obj;}else D.printers.push(obj);
+  saveData();closeModal();renderPrinters();toast(id?'Printer updated':'Printer added');
+}
+function delPrinter(id){if(!confirm('Remove printer?'))return;D.printers=D.printers.filter(x=>x.id!==id);saveData();renderPrinters();toast('Printer removed','tw');}
+
+// ── USAGE ──
+function renderUsage(){
+  const sorted=[...D.usage].sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('usage-tbody').innerHTML=sorted.map(u=>`<tr>
+    <td class="mono t2" style="font-size:12px">${u.date}</td><td>${u.job}</td>
+    <td><span class="badge b-info">${u.mat}</span></td>
+    <td class="t2">${u.printer}</td><td class="mono">${u.grams}g</td>
+    <td class="mono t2">${u.hours}h</td><td class="mono success-text">$${u.cost.toFixed(2)}</td>
+    <td class="t3" style="font-size:12px">${u.notes||''}</td>
+    <td><button class="btn btn-ghost btn-xs" onclick="editUsage('${u.id}')">Edit</button> <button class="btn btn-ghost btn-xs danger-text" onclick="delUsage('${u.id}')">×</button></td>
+  </tr>`).join('')||'<tr><td colspan="9" class="empty">No prints logged yet</td></tr>';
+  const byMonth={};D.usage.forEach(u=>{const m=u.date.substring(0,7);byMonth[m]=(byMonth[m]||0)+u.grams;});
+  const months=Object.keys(byMonth).sort().slice(-8);
+  const maxG=Math.max(...months.map(m=>byMonth[m]),1);
+  document.getElementById('usage-spark').innerHTML=months.map(m=>`<div class="spark-bar" style="height:${Math.max(8,Math.round((byMonth[m]/maxG)*44))}px" title="${m}: ${byMonth[m]}g"></div>`).join('');
+  document.getElementById('usage-spark-labels').innerHTML=months.map(m=>`<span>${m.slice(5)}</span>`).join('');
+  const byMat={};D.usage.forEach(u=>{byMat[u.mat]=(byMat[u.mat]||0)+u.grams;});
+  const matE=Object.entries(byMat).sort((a,b)=>b[1]-a[1]);
+  const maxM=matE[0]?.[1]||1;
+  const colors=['#5b8af8','#22c55e','#f59e0b','#ef4444','#a78bfa','#38bdf8','#fb923c'];
+  document.getElementById('usage-mat-bars').innerHTML=matE.map(([m,g],i)=>`<div class="mat-row"><div class="mat-row-hdr"><span>${m}</span><span class="mono t2">${g}g</span></div><div class="mat-track"><div class="mat-fill" style="width:${Math.round((g/maxM)*100)}%;background:${colors[i%colors.length]}"></div></div></div>`).join('');
+}
+function editUsage(id){
+  const u=id?D.usage.find(x=>x.id===id):{};
+  const today=new Date().toISOString().slice(0,10);
+  const printerOpts=D.printers.map(p=>`<option ${(u.printer||'')===(p.model)?'selected':''} value="${p.model}">${p.model}</option>`).join('');
+  openModal(id?'Edit print log':'Log print',`
+    <div class="fcols">
+      <div class="frow"><label>Date</label><input type="date" id="eu-date" value="${u.date||today}"></div>
+      <div class="frow"><label>Job name</label><input id="eu-job" value="${u.job||''}" placeholder="Phone cases batch"></div>
+    </div>
+    <div class="fcols">
+      <div class="frow"><label>Material</label><select id="eu-mat">${['PLA','PETG','ASA','TPU','ABS','Nylon','PA-CF','PET-CF','PLA-CF','HIPS','PVA'].map(m=>`<option ${(u.mat||'PLA')===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="frow"><label>Printer</label><select id="eu-printer">${printerOpts}</select></div>
+    </div>
+    <div class="fcols3">
+      <div class="frow"><label>Grams</label><input type="number" id="eu-grams" value="${u.grams||0}" min="0"></div>
+      <div class="frow"><label>Hours</label><input type="number" id="eu-hours" value="${u.hours||0}" step="0.1"></div>
+      <div class="frow"><label>Cost $</label><input type="number" id="eu-cost" value="${u.cost||0}" step="0.01"></div>
+    </div>
+    <div class="frow"><label>Notes</label><input id="eu-notes" value="${u.notes||''}" placeholder="Optional"></div>`,
+  [{label:'Cancel',cls:'btn-secondary',action:closeModal},{label:id?'Save':'Log',action:()=>saveUsage(id)}]);
+}
+function saveUsage(id){
+  const obj={id:id||genId(),date:document.getElementById('eu-date').value,job:document.getElementById('eu-job').value,mat:document.getElementById('eu-mat').value,printer:document.getElementById('eu-printer').value,grams:+document.getElementById('eu-grams').value,hours:+document.getElementById('eu-hours').value,cost:+document.getElementById('eu-cost').value,notes:document.getElementById('eu-notes').value};
+  if(id){const i=D.usage.findIndex(x=>x.id===id);D.usage[i]=obj;}else D.usage.push(obj);
+  saveData();closeModal();renderUsage();toast(id?'Log updated':'Print logged');
+}
+function delUsage(id){if(!confirm('Remove this log entry?'))return;D.usage=D.usage.filter(x=>x.id!==id);saveData();renderUsage();toast('Entry removed','tw');}
+
+// ── JOBS ──
+function renderJobs(){
+  const fs=document.getElementById('job-filter')?.value||'all';
+  const fp=document.getElementById('job-priority')?.value||'all';
+  let jobs=D.jobs.filter(j=>(fs==='all'||j.status===fs)&&(fp==='all'||j.priority===fp));
+  jobs.sort((a,b)=>({'high':0,'medium':1,'low':2}[a.priority]||1)-({'high':0,'medium':1,'low':2}[b.priority]||1));
+  document.getElementById('jobs-tbody').innerHTML=jobs.map(j=>{
+    const pb={high:'b-high',medium:'b-med',low:'b-low2'}[j.priority]||'b-info';
+    const statusOpts=['queued','printing','done','cancelled'].map(s=>`<option value="${s}" ${j.status===s?'selected':''}>${s}</option>`).join('');
+    return `<tr>
+      <td style="font-weight:500">${j.name}</td><td class="t2">${j.client||'—'}</td>
+      <td><span class="badge b-info" style="font-size:10px">${j.mat}</span></td>
+      <td class="t2" style="font-size:12px">${j.printer}</td>
+      <td class="mono t2" style="font-size:12px">${j.due}</td>
+      <td><span class="badge ${pb}">${j.priority}</span></td>
+      <td><select class="filter-sel" style="padding:3px 7px;font-size:12px" onchange="quickStatus('${j.id}',this.value)">${statusOpts}</select></td>
+      <td><button class="btn btn-ghost btn-xs" onclick="editJob('${j.id}')">Edit</button> <button class="btn btn-ghost btn-xs danger-text" onclick="delJob('${j.id}')">×</button></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="8" class="empty">No jobs match filter</td></tr>';
+  const all=D.jobs;
+  document.getElementById('jobs-metrics').innerHTML=`
+    <div class="metric-card"><div class="metric-label">Total jobs</div><div class="metric-value">${all.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Printing</div><div class="metric-value" style="color:var(--accent)">${all.filter(j=>j.status==='printing').length}</div></div>
+    <div class="metric-card"><div class="metric-label">Queued</div><div class="metric-value" style="color:var(--info)">${all.filter(j=>j.status==='queued').length}</div></div>
+    <div class="metric-card"><div class="metric-label">Done</div><div class="metric-value success-text">${all.filter(j=>j.status==='done').length}</div></div>
+    <div class="metric-card ${all.filter(j=>j.priority==='high'&&j.status!=='done').length?'crit':''}"><div class="metric-label">High priority active</div><div class="metric-value">${all.filter(j=>j.priority==='high'&&j.status!=='done').length}</div></div>`;
+}
+function quickStatus(id,status){const j=D.jobs.find(x=>x.id===id);if(!j)return;j.status=status;saveData();toast('Status updated');}
+function editJob(id){
+  const j=id?D.jobs.find(x=>x.id===id):{};
+  const printerOpts=D.printers.map(p=>`<option ${(j.printer||'')===(p.model)?'selected':''} value="${p.model}">${p.model}</option>`).join('');
+  const filOpts=D.filaments.map(f=>`<option ${(j.mat||'')===(f.name)?'selected':''} value="${f.name}">${f.name}</option>`).join('');
+  const today=new Date().toISOString().slice(0,10);
+  openModal(id?'Edit job':'Add job',`
+    <div class="fcols">
+      <div class="frow"><label>Job name</label><input id="ej-name" value="${j.name||''}" placeholder="Phone case batch x12"></div>
+      <div class="frow"><label>Client</label><input id="ej-client" value="${j.client||''}" placeholder="Client name"></div>
+    </div>
+    <div class="fcols">
+      <div class="frow"><label>Material</label><select id="ej-mat"><option value="">— select —</option>${filOpts}</select></div>
+      <div class="frow"><label>Printer</label><select id="ej-printer"><option value="">— select —</option>${printerOpts}</select></div>
+    </div>
+    <div class="fcols3">
+      <div class="frow"><label>Due date</label><input type="date" id="ej-due" value="${j.due||today}"></div>
+      <div class="frow"><label>Priority</label><select id="ej-priority"><option ${(j.priority||'medium')==='high'?'selected':''} value="high">High</option><option ${(j.priority||'medium')==='medium'?'selected':''} value="medium">Medium</option><option ${j.priority==='low'?'selected':''} value="low">Low</option></select></div>
+      <div class="frow"><label>Status</label><select id="ej-status"><option ${(j.status||'queued')==='queued'?'selected':''} value="queued">Queued</option><option ${j.status==='printing'?'selected':''} value="printing">Printing</option><option ${j.status==='done'?'selected':''} value="done">Done</option><option ${j.status==='cancelled'?'selected':''} value="cancelled">Cancelled</option></select></div>
+    </div>`,
+  [{label:'Cancel',cls:'btn-secondary',action:closeModal},{label:id?'Save':'Add job',action:()=>saveJob(id)}]);
+}
+function saveJob(id){
+  const obj={id:id||genId(),name:document.getElementById('ej-name').value,client:document.getElementById('ej-client').value,mat:document.getElementById('ej-mat').value,printer:document.getElementById('ej-printer').value,due:document.getElementById('ej-due').value,priority:document.getElementById('ej-priority').value,status:document.getElementById('ej-status').value};
+  if(!obj.name){toast('Job name required','te');return;}
+  if(id){const i=D.jobs.findIndex(x=>x.id===id);D.jobs[i]=obj;}else D.jobs.push(obj);
+  saveData();closeModal();renderJobs();toast(id?'Job updated':'Job added');
+}
+function delJob(id){if(!confirm('Delete this job?'))return;D.jobs=D.jobs.filter(x=>x.id!==id);saveData();renderJobs();toast('Job removed','tw');}
+
+// ── FINANCIALS ──
+function renderFinancials(){
+  const sel=document.getElementById('pc-mat-sel');
+  sel.innerHTML='<option value="">— select filament —</option>'+D.filaments.map(f=>`<option value="${f.ckg}">${f.name} ($${f.ckg}/kg)</option>`).join('');
+  calcPrice();
+  const byMat={};D.usage.forEach(u=>{byMat[u.mat]=(byMat[u.mat]||0)+u.cost;});
+  const matR=Object.entries(byMat).sort((a,b)=>b[1]-a[1]);
+  const totalCost=D.usage.reduce((a,u)=>a+u.cost,0);
+  const totalG=D.usage.reduce((a,u)=>a+u.grams,0);
+  const colors=['#5b8af8','#22c55e','#f59e0b','#ef4444','#a78bfa'];
+  const maxR=matR[0]?.[1]||1;
+  document.getElementById('fin-mat-revenue').innerHTML=matR.map(([m,c],i)=>`<div class="mat-row"><div class="mat-row-hdr"><span>${m}</span><span class="mono success-text">$${c.toFixed(2)}</span></div><div class="mat-track"><div class="mat-fill" style="width:${Math.round((c/maxR)*100)}%;background:${colors[i%colors.length]}"></div></div></div>`).join('')||'<p class="t3" style="font-size:13px">No usage data yet</p>';
+  document.getElementById('fin-summary').innerHTML=`<div class="cr-row"><span class="cr-label">Total material cost</span><span class="mono">$${totalCost.toFixed(2)}</span></div><div class="cr-row"><span class="cr-label">Total grams consumed</span><span class="mono">${totalG.toLocaleString()}g</span></div><div class="cr-row"><span class="cr-label">Avg cost per gram</span><span class="mono">$${totalG?((totalCost/totalG)).toFixed(4):'0.0000'}/g</span></div><div class="cr-row"><span class="cr-label">Total print jobs</span><span class="mono">${D.usage.length}</span></div>`;
+}
+function pcMatChange(){const v=document.getElementById('pc-mat-sel').value;if(v)document.getElementById('pc-ckg').value=v;calcPrice();}
+function calcPrice(){
+  const g=parseFloat(document.getElementById('pc-g')?.value)||0;
+  const ckg=parseFloat(document.getElementById('pc-ckg')?.value)||0;
+  const hrs=parseFloat(document.getElementById('pc-hrs')?.value)||0;
+  const rate=parseFloat(document.getElementById('pc-rate')?.value)||0;
+  const mu=parseFloat(document.getElementById('pc-markup')?.value)||0;
+  const mc=(g/1000)*ckg,mc2=hrs*rate,tc=mc+mc2,price=tc*(1+mu/100),margin=price?((price-tc)/price)*100:0;
+  const el=document.getElementById('pc-result');if(!el)return;
+  if(!g&&!hrs){el.innerHTML='<p class="t3" style="font-size:13px;text-align:center;padding:8px">Enter grams and hours to calculate</p>';return;}
+  el.innerHTML=`<div class="cr-row"><span class="cr-label">Material cost</span><span class="mono">$${mc.toFixed(3)}</span></div><div class="cr-row"><span class="cr-label">Machine time</span><span class="mono">$${mc2.toFixed(2)}</span></div><div class="cr-row"><span class="cr-label">Total cost</span><span class="mono">$${tc.toFixed(2)}</span></div><div class="cr-row"><span class="cr-label">Markup (${mu}%)</span><span class="mono">$${(price-tc).toFixed(2)}</span></div><div class="cr-row"><span class="cr-label">→ Sell price</span><span class="mono" style="font-size:18px">$${price.toFixed(2)}</span></div><div class="cr-row" style="border:none;font-size:12px"><span class="cr-label">Gross margin</span><span class="mono ${margin>=40?'success-text':margin>=20?'warn-text':'danger-text'}">${margin.toFixed(1)}%</span></div>`;
+}
+
+// ── ENERGY ──
+function renderEnergy(){calcEnergy();}
+function calcEnergy(){
+  const rate=parseFloat(document.getElementById('e-rate')?.value)||0.13;
+  const util=parseFloat(document.getElementById('e-util')?.value)||65;
+  const heater=parseFloat(document.getElementById('e-heater')?.value)||0;
+  const other=parseFloat(document.getElementById('e-other')?.value)||50;
+  const days=parseInt(document.getElementById('e-days')?.value)||30;
+  const hrs=days*24;let totalWh=0;
+  const breakdown=D.printers.map(p=>{const aW=p.watts*(util/100),iW=p.watts*0.1*(1-(util/100)),wP=(aW+iW+heater)*p.qty,kwh=(wP*hrs)/1000;totalWh+=wP*hrs;return{model:p.model,qty:p.qty,kwh,cost:kwh*rate};});
+  const otherKwh=(other*hrs)/1000,totalKwh=totalWh/1000+otherKwh,totalCost=totalKwh*rate;
+  const printerCount=D.printers.reduce((a,p)=>a+p.qty,0);
+  const perHr=printerCount>0?totalCost/(hrs*util/100):0;
+  const el=document.getElementById('e-results');if(!el)return;
+  el.innerHTML=`<div class="cr-row"><span class="cr-label">Monthly usage</span><span class="mono">${totalKwh.toFixed(1)} kWh</span></div><div class="cr-row"><span class="cr-label">Monthly cost</span><span class="mono warn-text">$${totalCost.toFixed(2)}</span></div><div class="cr-row"><span class="cr-label">Cost per print-hour</span><span class="mono">$${perHr.toFixed(3)}/hr</span></div><div class="cr-row"><span class="cr-label">Annual projection</span><span class="mono">$${(totalCost*12).toFixed(2)}</span></div>`;
+  const bd=document.getElementById('e-breakdown');
+  if(bd)bd.innerHTML=breakdown.map(b=>`<div class="e-printer-row"><span>${b.model} <span class="t3">x${b.qty}</span></span><span class="mono t2">${b.kwh.toFixed(1)} kWh</span><span class="mono warn-text">$${b.cost.toFixed(2)}/mo</span></div>`).join('')||'<p class="t3" style="font-size:13px">Add printers in the Parts tab to see breakdown</p>';
+}
+
+// ── SUPPLIERS ──
+function renderSuppliers(){
+  document.getElementById('suppliers-tbody').innerHTML=D.suppliers.map(s=>`<tr>
+    <td style="font-weight:500">${s.name}</td>
+    <td class="t2"><a href="https://${s.url}" target="_blank" style="color:var(--accent);text-decoration:none">${s.url}</a></td>
+    <td class="t2">${s.lead}</td><td class="mono">${s.rating}⭑</td>
+    <td class="mono success-text">$${s.ytd.toLocaleString()}</td>
+    <td><button class="btn btn-ghost btn-xs" onclick="editSupplier('${s.id}')">Edit</button> <button class="btn btn-ghost btn-xs danger-text" onclick="delSupplier('${s.id}')">×</button></td>
+  </tr>`).join('')||'<tr><td colspan="6" class="empty">No suppliers</td></tr>';
+  renderPOs();
+}
+function editSupplier(id){
+  const s=id?D.suppliers.find(x=>x.id===id):{};
+  openModal(id?'Edit supplier':'Add supplier',`
+    <div class="fcols"><div class="frow"><label>Name</label><input id="es-name" value="${s.name||''}" placeholder="Bambu Lab Store"></div><div class="frow"><label>Website</label><input id="es-url" value="${s.url||''}" placeholder="bambulab.com"></div></div>
+    <div class="fcols3"><div class="frow"><label>Lead time</label><input id="es-lead" value="${s.lead||''}" placeholder="3-5 days"></div><div class="frow"><label>Rating</label><input type="number" id="es-rating" value="${s.rating||5}" min="0" max="5" step="0.1"></div><div class="frow"><label>YTD spend $</label><input type="number" id="es-ytd" value="${s.ytd||0}"></div></div>
+    <div class="frow"><label>Notes</label><input id="es-notes" value="${s.notes||''}" placeholder="Primary hardware supplier"></div>`,
+  [{label:'Cancel',cls:'btn-secondary',action:closeModal},{label:id?'Save':'Add',action:()=>saveSupplier(id)}]);
+}
+function saveSupplier(id){
+  const obj={id:id||genId(),name:document.getElementById('es-name').value,url:document.getElementById('es-url').value,lead:document.getElementById('es-lead').value,rating:+document.getElementById('es-rating').value,ytd:+document.getElementById('es-ytd').value,notes:document.getElementById('es-notes').value};
+  if(!obj.name){toast('Name required','te');return;}
+  if(id){const i=D.suppliers.findIndex(x=>x.id===id);D.suppliers[i]=obj;}else D.suppliers.push(obj);
+  saveData();closeModal();renderSuppliers();toast(id?'Supplier updated':'Supplier added');
+}
+function delSupplier(id){if(!confirm('Delete?'))return;D.suppliers=D.suppliers.filter(x=>x.id!==id);saveData();renderSuppliers();toast('Supplier removed','tw');}
+function renderPOs(){
+  document.getElementById('po-tbody').innerHTML=D.purchaseOrders.map(po=>`<tr>
+    <td class="mono" style="font-size:12px">${po.num}</td><td>${po.supplier}</td>
+    <td class="t2" style="font-size:12px;max-width:220px">${po.desc}</td>
+    <td class="mono success-text">$${po.amount.toFixed(2)}</td>
+    <td><span class="po-status-${po.status}" style="font-size:12px;font-weight:500;text-transform:capitalize">${po.status}</span></td>
+    <td class="mono t3" style="font-size:12px">${po.date}</td>
+    <td><button class="btn btn-ghost btn-xs" onclick="editPO('${po.id}')">Edit</button> <button class="btn btn-ghost btn-xs danger-text" onclick="delPO('${po.id}')">×</button></td>
+  </tr>`).join('')||'<tr><td colspan="7" class="empty">No open purchase orders</td></tr>';
+}
+function editPO(id){
+  const po=id?D.purchaseOrders.find(x=>x.id===id):{};
+  const supplierOpts=D.suppliers.map(s=>`<option ${(po.supplier||'')===(s.name)?'selected':''} value="${s.name}">${s.name}</option>`).join('');
+  const today=new Date().toISOString().slice(0,10);
+  const nextNum='PO-'+String(D.purchaseOrders.length+1).padStart(3,'0');
+  openModal(id?'Edit PO':'New purchase order',`
+    <div class="fcols"><div class="frow"><label>PO number</label><input id="epo-num" value="${po.num||nextNum}"></div><div class="frow"><label>Supplier</label><select id="epo-supplier"><option value="">— select —</option>${supplierOpts}</select></div></div>
+    <div class="frow"><label>Description</label><input id="epo-desc" value="${po.desc||''}" placeholder="Nozzles x4 + AMS blades x6"></div>
+    <div class="fcols3"><div class="frow"><label>Amount $</label><input type="number" id="epo-amount" value="${po.amount||0}" step="0.01"></div><div class="frow"><label>Status</label><select id="epo-status"><option ${(po.status||'pending')==='pending'?'selected':''} value="pending">Pending</option><option ${po.status==='ordered'?'selected':''} value="ordered">Ordered</option><option ${po.status==='shipped'?'selected':''} value="shipped">Shipped</option><option ${po.status==='received'?'selected':''} value="received">Received</option></select></div><div class="frow"><label>Date</label><input type="date" id="epo-date" value="${po.date||today}"></div></div>`,
+  [{label:'Cancel',cls:'btn-secondary',action:closeModal},{label:id?'Save':'Create PO',action:()=>savePO(id)}]);
+}
+function savePO(id){
+  const obj={id:id||genId(),num:document.getElementById('epo-num').value,supplier:document.getElementById('epo-supplier').value,desc:document.getElementById('epo-desc').value,amount:+document.getElementById('epo-amount').value,status:document.getElementById('epo-status').value,date:document.getElementById('epo-date').value};
+  if(!obj.supplier){toast('Select a supplier','te');return;}
+  if(id){const i=D.purchaseOrders.findIndex(x=>x.id===id);D.purchaseOrders[i]=obj;}else D.purchaseOrders.push(obj);
+  saveData();closeModal();renderPOs();toast(id?'PO updated':'PO created');
+}
+function delPO(id){if(!confirm('Delete this PO?'))return;D.purchaseOrders=D.purchaseOrders.filter(x=>x.id!==id);saveData();renderPOs();toast('PO removed','tw');}
+
+// ── EXPORT / IMPORT ──
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='printops-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Data exported');
+}
+function importJSON(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{try{const imported=JSON.parse(e.target.result);if(!imported.filaments)throw new Error('Invalid');if(!confirm('Import data? This will replace all current data.'))return;D=imported;saveData();renderFilament();checkAlerts();toast('Data imported successfully');}catch(err){toast('Invalid backup file','te');}event.target.value='';};
+  reader.readAsText(file);
+}
+
+// ── THEMES ──
+const THEMES=[
+  {id:'warm-dark',label:'Warm studio',desc:'Espresso dark · amber accent',dots:['#1a1512','#e8864a','#7ec47e','#e05c3a']},
+  {id:'warm-light',label:'Warm parchment',desc:'Cream light · terracotta accent',dots:['#f5f0e8','#c96d34','#3a8a3a','#c0392b']},
+  {id:'terminal-dark',label:'Terminal dark',desc:'Deep navy · blue accent',dots:['#0d1017','#5b8af8','#22c55e','#ef4444']},
+  {id:'slate-light',label:'Slate pro',desc:'Clean light · blue · crisp',dots:['#f0f2f5','#3d6bdb','#16a34a','#dc2626']},
+  {id:'ocean',label:'Ocean terminal',desc:'Deep ocean · cyan accent',dots:['#091520','#22d3ee','#34d399','#f87171']},
+];
+function applyTheme(id){document.documentElement.setAttribute('data-theme',id);localStorage.setItem('printops_theme',id);}
+function openSettings(){
+  const current=document.documentElement.getAttribute('data-theme')||'warm-dark';
+  const swatches=THEMES.map(t=>`<button class="theme-swatch ${t.id===current?'selected':''}" onclick="applyTheme('${t.id}');document.querySelectorAll('.theme-swatch').forEach(s=>s.classList.remove('selected'));this.classList.add('selected')"><div class="swatch-dots">${t.dots.map(d=>`<span class="swatch-dot" style="background:${d}"></span>`).join('')}</div><div><div style="font-size:13px;font-weight:500">${t.label}</div><div style="font-size:11px;color:var(--text2);margin-top:2px">${t.desc}</div></div></button>`).join('');
+  openModal('Settings',
+    `<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);margin-bottom:8px">Theme</div><div style="display:flex;flex-direction:column;gap:7px">${swatches}</div><div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)"><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);margin-bottom:10px">Data</div><div style="display:flex;gap:8px"><button class="btn btn-secondary btn-sm" onclick="exportJSON()">↓ Export backup</button><label class="btn btn-secondary btn-sm" style="cursor:pointer">↑ Import<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label></div></div>`,
+    [{label:'Done',cls:'btn-primary',action:closeModal}]);
+}
+(function initTheme(){
+  const saved=localStorage.getItem('printops_theme');
+  const prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved||(prefersDark?'warm-dark':'warm-light'));
+})();
+
+// ── INIT ──
+checkAlerts();
+renderFilament();
+</script>
+</body>
+</html>
